@@ -2,7 +2,7 @@
  
 import pandas as pd
 import plotly.express as px
-from dash import Dash, dcc, html
+from dash import Dash, dcc, html, Input, Output
 
 #Bloc 2-chargement et preparation 
 
@@ -72,7 +72,7 @@ app.layout = html.Div(
 
         html.Div(
             [
-                dcc.Graph(figure=fig)
+                dcc.Graph(id="graph-books" , figure=fig)
             ],
             style={
                 "backgroundColor": "white",
@@ -89,6 +89,7 @@ app.layout = html.Div(
 
                 html.Label("Choisir un auteur"),
                 dcc.Dropdown(
+                    id= "dropdown-author",
                     options=  authors_option,
                     placeholder="Sélectionner un auteur",
                     style={"marginBottom": "20px"}
@@ -96,6 +97,7 @@ app.layout = html.Div(
 
                 html.Label("Nombre maximum de pages"),
                 dcc.Input(
+                    id="input-pages",
                     type="number",
                     placeholder="Entrer un nombre",
                     style={
@@ -121,7 +123,47 @@ app.layout = html.Div(
     }
 )
 
-#Bloc 6-lancement 
+#Bloc 6-callback
+
+@app.callback(
+    Output("graph-books", "figure"),
+    Input("dropdown-author", "value"),
+    Input("input-pages", "value")
+)
+def update_graph(author, pages):
+    
+    df_filtered = df.copy()
+
+    if author:
+        df_filtered = df_filtered[df_filtered['authors'] == author]
+
+    if pages:
+        df_filtered = df_filtered[df_filtered['num_pages'] <= pages]
+
+    df_filtered = df_filtered.sort_values(by='num_pages',ascending=False).head(10)
+
+    fig_filtered = px.bar(
+        data_frame=df_filtered,
+        x='num_pages',
+        y='title_display',
+        orientation='h',
+        title='Top 10 des livres avec le plus de pages',
+        labels={
+            'num_pages': 'Nombre de pages',
+            'title_display': 'Titre'
+        }
+    )
+
+    fig_filtered.update_layout(
+        xaxis=dict(range=[0, 7000]),
+        yaxis=dict(autorange='reversed')
+    )
+
+    # refaire graphique
+
+    return fig_filtered
+
+#Bloc 7-lancement 
 
 if __name__ == "__main__":
     app.run(debug=True)
