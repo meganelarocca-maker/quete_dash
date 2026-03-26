@@ -3,6 +3,7 @@
 import pandas as pd
 import plotly.express as px
 from dash import Dash, dcc, html, Input, Output
+import dash_bootstrap_components as dbc
 
 #Bloc 2-chargement et preparation 
 
@@ -47,8 +48,13 @@ fig = px.bar(
 
 fig.update_layout(
     xaxis=dict(range=[0, 7000]),
-    yaxis=dict(autorange='reversed')
+    yaxis=dict(autorange='reversed'),
+    plot_bgcolor="#fdfcf9",   # fond du graph
+    paper_bgcolor="#fdfcf9",  # fond global
+    font=dict(color="#2f3e2f"), #texte vert 
 )
+
+fig.update_traces(marker_color="#7a9e7e")
 
 #Bloc 4-préparation du dropdown auteurs
 
@@ -58,71 +64,83 @@ authors_option = [
 
 #Bloc 5 - Layout Dash
 
-app = Dash(__name__)
+#Bootstrap
 
-app.layout = html.Div(
+app = Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
+
+app.layout = dbc.Container(
     [
-        html.H1(
-            "Top 10 des livres contenant le plus de pages",
-            style={
-                "textAlign": "center",
-                "marginBottom": "30px"
-            }
+        dbc.Row(
+            dbc.Col(
+                html.Div(
+                    [
+                        html.H1(
+                            "Bibliothèque des Géants",
+                            className="app-title"
+                        ),
+                        html.P(
+                            "Explore les ouvrages les plus imposants dans une ambiance de forêt ancienne.",
+                            className="app-subtitle"
+                        ),
+                    ],
+                    className="hero-block"
+                ),
+                width=12
+            )
         ),
 
-        html.Div(
+        dbc.Row(
             [
-                dcc.Graph(id="graph-books" , figure=fig)
-            ],
-            style={
-                "backgroundColor": "white",
-                "padding": "20px",
-                "borderRadius": "12px",
-                "boxShadow": "0 2px 8px rgba(0,0,0,0.08)",
-                "marginBottom": "30px"
-            }
-        ),
+                dbc.Col(
+                    dbc.Card(
+                        dbc.CardBody(
+                            [
+                                html.H4("Filtres", className="section-title"),
 
-        html.Div(
-            [
-                html.H3("Filtres", style={"marginBottom": "15px"}),
+                                html.Label("Auteur", className="field-label"),
+                                dcc.Dropdown(
+                                    id="dropdown-author",
+                                    options=authors_option,
+                                    placeholder="Choisir un auteur",
+                                    className="custom-dropdown"
+                                ),
 
-                html.Label("Choisir un auteur"),
-                dcc.Dropdown(
-                    id= "dropdown-author",
-                    options=  authors_option,
-                    placeholder="Sélectionner un auteur",
-                    style={"marginBottom": "20px"}
+                                html.Label("Nombre de pages max", className="field-label mt-4"),
+                                dcc.Input(
+                                    id="input-pages",
+                                    type="number",
+                                    placeholder="Ex : 500",
+                                    className="custom-input"
+                                ),
+                            ]
+                        ),
+                        className="forest-card filter-card fade-in"
+                    ),
+                    md=4
                 ),
 
-                html.Label("Nombre maximum de pages"),
-                dcc.Input(
-                    id="input-pages",
-                    type="number",
-                    placeholder="Entrer un nombre",
-                    style={
-                        "width": "100%",
-                        "padding": "10px"
-                    }
+                dbc.Col(
+                    dbc.Card(
+                        dbc.CardBody(
+                            [
+                                dcc.Graph(
+                                    id="graph-books",
+                                    figure=fig,
+                                    config={"displayModeBar": False}
+                                )
+                            ]
+                        ),
+                        className="forest-card graph-card fade-in"
+                    ),
+                    md=8
                 ),
             ],
-            style={
-                "backgroundColor": "white",
-                "padding": "20px",
-                "borderRadius": "12px",
-                "boxShadow": "0 2px 8px rgba(0,0,0,0.08)"
-            }
+            className="g-4"
         ),
     ],
-    style={
-        "maxWidth": "1200px",
-        "margin": "0 auto",
-        "padding": "30px",
-        "backgroundColor": "#f5f7fb",
-        "minHeight": "100vh"
-    }
+    fluid=True,
+    className="app-shell"
 )
-
 #Bloc 6-callback
 
 @app.callback(
@@ -156,14 +174,21 @@ def update_graph(author, pages):
 
     fig_filtered.update_layout(
         xaxis=dict(range=[0, 7000]),
-        yaxis=dict(autorange='reversed')
+        yaxis=dict(autorange='reversed'),
+        plot_bgcolor="#fdfcf9",   # fond du graph
+        paper_bgcolor="#fdfcf9",  # fond global
+        font=dict(color="#2f3e2f"),  # texte vert foncé
     )
+
+    fig_filtered.update_traces(
+    marker_color="#7a9e7e"
+)
 
     # refaire graphique
 
     return fig_filtered
 
-#Bloc 7-lancement 
+#Bloc 7-lancement
 
 if __name__ == "__main__":
     app.run(debug=True)

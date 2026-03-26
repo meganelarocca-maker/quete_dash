@@ -1,0 +1,184 @@
+body {
+    background-image: url("/assets/forest-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    font-family: "Palatino Linotype", Georgia, serif;
+    color: #2f3e2f;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(240, 246, 240, 0.5);
+
+    z-index: 0;
+    backdrop-filter: blur(0.02px);
+}
+
+.app-shell {
+    min-height: 100vh;
+    padding: 40px;
+    position: relative;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* voile végétal doux */
+.app-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(163, 177, 138, 0.18) 0%, transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(143, 168, 140, 0.14) 0%, transparent 25%),
+        radial-gradient(circle at 20% 85%, rgba(95, 125, 101, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 90% 75%, rgba(183, 196, 170, 0.12) 0%, transparent 28%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-block,
+.forest-card {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-block {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 24px 12px 10px 12px;
+}
+
+.app-title {
+    font-size: 2.6rem;
+    color: #314631;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.app-subtitle {
+    color: #607560;
+    font-size: 1.05rem;
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+.forest-card {
+    background: #fbfaf6;
+    border: 1px solid #dde7db;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(58, 78, 58, 0.08);
+}
+
+.filter-card {
+    min-height: 100%;
+}
+
+.graph-card {
+    min-height: 100%;
+}
+
+.section-title {
+    color: #425942;
+    font-weight: 700;
+    margin-bottom: 22px;
+    font-size: 1.35rem;
+}
+
+.field-label {
+    color: #5f7d65;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* input Dash */
+.custom-input {
+    width: 100%;
+    height: 48px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #cfdccf;
+    background-color: #fdfcf9;
+    color: #2f3e2f;
+    outline: none;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.custom-input:focus {
+    border-color: #7f9b84;
+    box-shadow: 0 0 0 0.2rem rgba(127, 155, 132, 0.18);
+}
+
+/* dropdown Dash */
+.Select-control,
+.custom-dropdown .Select-control {
+    border-radius: 14px !important;
+    border: 1px solid #cfdccf !important;
+    background-color: #fdfcf9 !important;
+    min-height: 46px !important;
+    box-shadow: none !important;
+}
+
+.Select-placeholder,
+.Select-value-label,
+.Select-input input {
+    color: #2f3e2f !important;
+}
+
+.is-focused:not(.is-open) > .Select-control {
+    border-color: #7f9b84 !important;
+    box-shadow: 0 0 0 0.2rem rgba(127, 155, 132, 0.18) !important;
+}
+
+.Select-menu-outer {
+    border-radius: 14px !important;
+    border: 1px solid #dbe5da !important;
+    overflow: hidden;
+}
+
+/* animation douce */
+.fade-in {
+    animation: fadeRise 0.8s ease both;
+}
+
+@keyframes fadeRise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* graph */
+.js-plotly-plot, .plot-container {
+    border-radius: 16px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .app-shell {
+        padding: 20px;
+    }
+
+    .app-title {
+        font-size: 2rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.98rem;
+    }
+}
