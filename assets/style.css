@@ -1,10 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap');
+
 body {
     background-image: url("/assets/forest-bg.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
 
-    font-family: "Palatino Linotype", Georgia, serif;
+    font-family: 'Playfair Display', serif;
     color: #2f3e2f;
 }
 
@@ -61,6 +63,8 @@ body::before {
     letter-spacing: 0.5px;
     margin-bottom: 10px;
     text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
 }
 
 .app-subtitle {
@@ -68,6 +72,7 @@ body::before {
     font-size: 1.05rem;
     font-style: italic;
     margin-bottom: 0;
+    font-style: italic;
 }
 
 .forest-card {
@@ -97,8 +102,10 @@ body::before {
     font-weight: 600;
     margin-bottom: 8px;
     display: block;
+    font-family: Arial, sans-serif;
 }
 
+/* input Dash */
 /* input Dash */
 .custom-input {
     width: 100%;
@@ -109,10 +116,14 @@ body::before {
     background-color: #fdfcf9;
     color: #2f3e2f;
     outline: none;
-    transition: all 0.25s ease;
+    transition: all 0.25s ease; /* ⚠️ j'ai corrigé 00.25 */
     box-sizing: border-box;
     font-size: 1rem;
     line-height: 1.2;
+}
+
+.custom-input::placeholder {
+    color: #5f6f5f;
 }
 
 .custom-input:focus {
@@ -130,7 +141,9 @@ body::before {
     box-shadow: none !important;
 }
 
-.Select-placeholder,
+.Select-placeholder {
+    color: #5f6f5f !important;
+}
 .Select-value-label,
 .Select-input input {
     color: #2f3e2f !important;
